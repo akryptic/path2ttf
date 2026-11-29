@@ -1,4 +1,5 @@
 <script lang="ts">
+	import AppBranding from '#lib/components/AppBranding.svelte';
 	import { resolve } from '$app/paths';
 	import { ArrowRight, Circle } from '@lucide/svelte';
 
@@ -80,12 +81,12 @@
 				href={resolve('/')}
 				aria-label="path2ttf home"
 			>
-				{@render logo('text-xl')}
+				<AppBranding class="text-xl" />
 			</a>
 
 			<nav aria-label="Primary">
 				<a
-					href={resolve('/app')}
+					href={resolve('/app/pick')}
 					class="btn bg-surface-container text-sm font-medium transition hover:brightness-110 focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none active:scale-95"
 				>
 					Go to App <ArrowRight class="h-4 w-4" aria-hidden="true" />
@@ -107,7 +108,7 @@
 					</p>
 					<a
 						class="btn mx-auto bg-primary font-semibold text-on-primary transition hover:brightness-110 focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-surface focus-visible:outline-none active:scale-95 md:mx-0"
-						href={resolve('/app')}
+						href={resolve('/app/pick')}
 					>
 						Go to App <ArrowRight class="h-5 w-5" aria-hidden="true" />
 					</a>
@@ -147,10 +148,10 @@
 
 	<footer class="border-t-2 border-outline-variant bg-surface-container-low">
 		<div class="container mx-auto flex items-center justify-center gap-2 px-6 py-4">
-			{@render logo('text-xs')}
+			<AppBranding class="text-xs" />
 			<span class="mx-0.5 font-mono font-extrabold opacity-45" aria-hidden="true">|</span>
 			<span class="text-xs font-medium text-tertiary">
-				Built with <span role="img" aria-label="love">❤️</span> by
+				Built with <span role="img" aria-label="love">&hearts;</span> by
 				<a
 					target="_blank"
 					rel="noopener noreferrer"
@@ -163,15 +164,6 @@
 		</div>
 	</footer>
 </div>
-
-{#snippet logo(className?: string)}
-	<span
-		class="font-mono font-semibold tracking-wide {className ? className : ''}"
-		aria-hidden="true"
-	>
-		path2<span class="ml-1 inline-block text-primary">ttf</span>
-	</span>
-{/snippet}
 
 {#snippet step({ title, description, img }: IStep, idx: number, stepCount: number)}
 	<!-- Ignore the comments, I couldn't come up with good names for these sections :p -->
